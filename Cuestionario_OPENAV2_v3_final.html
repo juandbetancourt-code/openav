@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario OPENAV IV — Plan Clase No. 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a1628;--navy2:#112240;--navy3:#1a3a5c;--gold:#c9a84c;--gold2:#f0d080;--red:#d64045;--green:#2d7d46;--white:#f5f0e8;--muted:#8899aa}
+body{font-family:'IBM Plex Mono',monospace;background:var(--navy);color:var(--white);min-height:100vh}
+#app{max-width:860px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+#header{text-align:center;padding:2rem 0 1.4rem;border-bottom:1px solid var(--navy3);margin-bottom:1.3rem}
+#header h1{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold2);letter-spacing:.08em;text-transform:uppercase}
+#header p{font-size:.7rem;color:var(--muted);margin-top:.35rem;letter-spacing:.04em}
+.pills{display:flex;justify-content:center;gap:8px;margin-top:.8rem;flex-wrap:wrap}
+.pill{font-size:.6rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:20px;border:1px solid}
+.pmc{color:#7ec8e3;border-color:#7ec8e3;background:rgba(126,200,227,.08)}
+.ptf{color:#b8e0a0;border-color:#b8e0a0;background:rgba(184,224,160,.08)}
+.pfi{color:#f0c060;border-color:#f0c060;background:rgba(240,192,96,.08)}
+#scorebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.2rem}
+.scard{background:var(--navy2);border:1px solid var(--navy3);border-radius:6px;padding:.6rem;text-align:center}
+.scard .sv{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--gold2)}
+.scard .sl{font-size:.58rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+#pw{margin-bottom:1.2rem}
+#po{height:3px;background:var(--navy3);border-radius:2px;overflow:hidden}
+#pi{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease;width:0}
+#pl{font-size:.62rem;color:var(--muted);margin-top:4px;text-align:right;letter-spacing:.04em}
+.qcard{background:var(--navy2);border:1px solid var(--navy3);border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:.9rem;transition:border-color .2s}
+.qcard.ok{border-color:var(--green)}.qcard.no{border-color:var(--red)}
+.qtop{display:flex;align-items:flex-start;gap:9px;margin-bottom:.9rem}
+.qnum{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;color:var(--gold);background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:2px 7px;white-space:nowrap;letter-spacing:.05em;margin-top:1px}
+.tmc{font-size:.58rem;color:#7ec8e3;background:rgba(126,200,227,.1);border-radius:3px;padding:2px 6px;white-space:nowrap;margin-top:2px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.04em}
+.ttf{font-size:.58rem;color:#b8e0a0;background:rgba(184,224,160,.1);border-radius:3px;padding:2px 6px;white-space:nowrap;margin-top:2px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.04em}
+.tfi{font-size:.58rem;color:#f0c060;background:rgba(240,192,96,.1);border-radius:3px;padding:2px 6px;white-space:nowrap;margin-top:2px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.04em}
+.qtext{font-size:.8rem;line-height:1.65;color:var(--white);flex:1}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:10px;background:var(--navy);border:1px solid var(--navy3);border-radius:7px;padding:.55rem .85rem;cursor:pointer;transition:all .15s;font-size:.76rem;line-height:1.5}
+.opt:hover:not(.dis){border-color:var(--gold);background:rgba(201,168,76,.07)}
+.opt.cor{border-color:var(--green);background:rgba(45,125,70,.15);color:#7ade9a}
+.opt.wrg{border-color:var(--red);background:rgba(214,64,69,.15);color:#f08080}
+.opt.rev{border-color:var(--green);background:rgba(45,125,70,.1);color:#7ade9a}
+.opt.dis{cursor:default}
+.ol{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;color:var(--gold);min-width:14px;margin-top:1px}
+.tfopts{display:flex;gap:10px}
+.tfb{flex:1;padding:.6rem;border-radius:7px;border:1px solid var(--navy3);background:var(--navy);cursor:pointer;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.05em;color:var(--muted);transition:all .15s;text-align:center}
+.tfb:hover:not(.dis){border-color:var(--gold);color:var(--gold2);background:rgba(201,168,76,.07)}
+.tfb.cor{border-color:var(--green);color:#7ade9a;background:rgba(45,125,70,.15)}
+.tfb.wrg{border-color:var(--red);color:#f08080;background:rgba(214,64,69,.15)}
+.tfb.rev{border-color:var(--green);color:#7ade9a;background:rgba(45,125,70,.1)}
+.tfb.dis{cursor:default}
+.fw{font-size:.8rem;line-height:2.4}
+.blk{display:inline-block;min-width:130px;border:0;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold2);font-family:'IBM Plex Mono',monospace;font-size:.76rem;padding:1px 5px;outline:none;transition:border-color .2s;vertical-align:middle}
+.blk:focus{border-bottom-color:var(--gold2)}
+.blk.cok{border-bottom-color:var(--green);color:#7ade9a}
+.blk.cnk{border-bottom-color:var(--red);color:#f08080}
+.blk:disabled{cursor:default}
+.ckb{margin-top:.8rem;padding:.45rem 1.1rem;border-radius:6px;border:1px solid var(--gold);background:rgba(201,168,76,.1);color:var(--gold2);font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all .15s;text-transform:uppercase}
+.ckb:hover:not(:disabled){background:rgba(201,168,76,.2)}
+.ckb:disabled{opacity:.3;cursor:default}
+.fb{font-size:.7rem;margin-top:.65rem;padding:.5rem .8rem;border-radius:5px;display:none;line-height:1.55}
+.fb.sh{display:block}
+.fb.fok{background:rgba(45,125,70,.15);color:#7ade9a;border-left:3px solid var(--green)}
+.fb.fnk{background:rgba(214,64,69,.12);color:#f08080;border-left:3px solid var(--red)}
+#final{display:none;text-align:center;padding:2rem 1.5rem;background:var(--navy2);border-radius:12px;border:1px solid var(--gold);margin-top:1.5rem}
+#final h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold2);margin-bottom:.4rem}
+.gbig{font-size:3rem;font-weight:800;font-family:'Syne',sans-serif;margin:.4rem 0}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0}
+.fc{background:var(--navy);border:1px solid var(--navy3);border-radius:6px;padding:.7rem}
+.fc .fv{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700}
+.fc .fl{font-size:.6rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+#final p{font-size:.75rem;color:var(--muted);margin-top:.4rem}
+#rbtn{margin-top:1.1rem;padding:.55rem 2rem;background:var(--gold);color:var(--navy);font-family:'Syne',sans-serif;font-weight:800;font-size:.78rem;border-radius:6px;border:none;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="header">
+  <h1>Operaciones Navales IV — Cuestionario Plan de Clase No. 2</h1>
+  <p>Curso Estado Mayor · Promoción LI 2026 · 66 preguntas · Nivel difícil · Versión corregida</p>
+  <div class="pills">
+    <span class="pill pmc">33 OPCIÓN MÚLTIPLE · 50%</span>
+    <span class="pill ptf">20 VERDADERO / FALSO · 30%</span>
+    <span class="pill pfi">13 COMPLETAR · 20%</span>
+  </div>
+</div>
+<div id="scorebar">
+  <div class="scard"><div class="sv" id="sc-c">0</div><div class="sl">Correctas</div></div>
+  <div class="scard"><div class="sv" id="sc-w">0</div><div class="sl">Incorrectas</div></div>
+  <div class="scard"><div class="sv" id="sc-p">0%</div><div class="sl">Puntaje</div></div>
+  <div class="scard"><div class="sv" id="sc-r">66</div><div class="sl">Restantes</div></div>
+</div>
+<div id="pw"><div id="po"><div id="pi"></div></div><div id="pl">0 / 66 completadas</div></div>
+<div id="questions"></div>
+<div id="final">
+  <h2>Cuestionario completado</h2>
+  <div class="gbig" id="fg"></div>
+  <div class="fgrid">
+    <div class="fc"><div class="fv" id="fmc" style="color:#7ec8e3"></div><div class="fl">MC correctas</div></div>
+    <div class="fc"><div class="fv" id="ftf" style="color:#b8e0a0"></div><div class="fl">V/F correctas</div></div>
+    <div class="fc"><div class="fv" id="ffi" style="color:#f0c060"></div><div class="fl">Completar correctas</div></div>
+  </div>
+  <p id="fmsg"></p>
+  <button id="rbtn" onclick="restart()">Reiniciar cuestionario</button>
+</div>
+</div>
+<script>
+const Qs=[
+/* OPCIÓN MÚLTIPLE — 33 preguntas, respuestas distribuidas en A/B/C/D */
+{t:'mc',q:'Según Castex (1938: 121), el control del mar es siempre relativo, incompleto e imperfecto porque:',
+opts:['El dominio absoluto solo es posible durante declaraciones formales de guerra','La tecnología submarina impide cualquier forma de control permanente','El mar pertenece exclusivamente a quien posee la flota más numerosa','La condición natural es que el mar se encuentra normalmente en disputa'],ans:3,
+fb:'Castex (1938: 121): "no es absoluto; sólo es relativo, incompleto e imperfecto". La condición natural es que el mar se encuentra normalmente en disputa entre los contendores.'},
+{t:'mc',q:'Corbett (1911) concluyó que el objetivo central de la guerra naval es:',
+opts:['La destrucción total de la Fuerza Organizada adversaria','El control de las comunicaciones marítimas para fines comerciales y militares','El bloqueo de todos los puertos enemigos de forma simultánea','La conquista de posiciones estratégicas en territorio neutral'],ans:1,
+fb:'Corbett (1911: 67) concluyó que el objetivo de la guerra naval era el control de las COMUNICACIONES MARÍTIMAS, ya sea para fines comerciales o militares.'},
+{t:'mc',q:'Los tres objetivos NATURALES de la Estrategia Naval son:',
+opts:['LCM, Bloqueo Naval y Actitud Estratégica Ofensiva','Servidumbres, FO y Área de Interés del teatro','Posición Estratégica, Servidumbres Jurídicas y Fuerza Organizada','Fuerza Organizada, Posición Estratégica y LCM'],ans:3,
+fb:'Los tres objetivos NATURALES son: FO, PE y LCM. Las Servidumbres son objetivos IMPUESTOS externamente.'},
+{t:'mc',q:'Mahan (1935: 146) define la finalidad de la Estrategia Naval como:',
+opts:['Crear, sostener y acrecentar el poder naval de un país en paz y en guerra','Controlar las LCM durante períodos de conflicto armado declarado','Destruir la FO adversaria en la menor cantidad de operaciones posibles','Establecer posiciones estratégicas avanzadas en zonas neutrales'],ans:0,
+fb:'Mahan (1935: 146): "La Estrategia Naval tiene por finalidad CREAR, SOSTENER Y ACRECENTAR tanto en la paz como en la guerra, el poder naval de un país."'},
+{t:'mc',q:'Los requisitos de la Posición Estratégica, en orden de importancia, son:',
+opts:['Logístico, táctico y estratégico — la logística determina el valor real','Táctico, logístico y geopolítico — la autodefensa es el requisito básico','Estratégico (localización), táctico (autodefensa) y logístico (apoyo)','Geopolítico, operacional y de sostenimiento avanzado'],ans:2,
+fb:'El requisito BÁSICO es la LOCALIZACIÓN (naturaleza estratégica). La capacidad de autodefensa (táctica) y la capacidad de apoyo logístico tienen categoría COMPLEMENTARIA.'},
+{t:'mc',q:'El Teatro de Guerra (TG) se diferencia del Área de Responsabilidad (AOR) en que:',
+opts:['El TG normalmente no cubre toda el AOR pero puede cruzar límites de varias AOR','El TG siempre coincide exactamente con la totalidad del AOR asignada','El AOR es siempre más pequeña geográficamente que el TG establecido','El TG es establecido por el nivel táctico mientras el AOR por el nivel estratégico'],ans:0,
+fb:'El TG normalmente NO cubre toda el AOR del comandante combatiente, pero puede cruzar los límites de VARIAS áreas de responsabilidad según las necesidades de la campaña.'},
+{t:'mc',q:'¿Qué grado de control del mar (Almirante Eccles, 1972) describe que "cada bando opera con riesgo considerable"?',
+opts:['Control funcional','Control limitado','Control funcional enemigo','Control en disputa'],ans:3,
+fb:'El "Control en Disputa" es donde cada bando opera con riesgo considerable. Implica establecer control funcional en sectores limitados durante tiempo limitado para ejecutar operaciones específicas.'},
+{t:'mc',q:'La diferencia crítica entre el Factor Tiempo y el Factor Espacio en la guerra operacional es que:',
+opts:['El tiempo beneficia siempre al atacante; el espacio beneficia siempre al defensor','Ambos factores son igualmente irrecuperables una vez que se han perdido','El espacio es más dinámico y cambiante que el tiempo en operaciones conjuntas','El tiempo perdido no puede recuperarse; el espacio perdido puede recuperarse mediante la maniobra'],ans:3,
+fb:'El TIEMPO perdido nunca puede recuperarse. El ESPACIO perdido puede recuperarse mediante la maniobra, y las FUERZAS perdidas pueden regenerarse o reconstituirse.'},
+{t:'mc',q:'La diferencia entre "Potencial de Combate" y "Potencia de Combate" es que:',
+opts:['El potencial es la capacidad real en batalla; la potencia es la capacidad teórica diseñada','Ambos términos son sinónimos empleados en distintos manuales de doctrina conjunta','El potencial es la capacidad teórica (diseñada o disponible); la potencia es la capacidad real durante la misión','El potencial aplica solo a fuerzas aéreas; la potencia a fuerzas navales y terrestres'],ans:2,
+fb:'POTENCIAL = capacidad TEÓRICA (diseñada o disponible). POTENCIA = capacidad REAL en el campo de batalla, afectada por terreno, clima y factores intangibles.'},
+{t:'mc',q:'¿Qué tipo de conformación de fuerza de maniobra se activa para objetivos con "incidencia estratégica" por tiempo determinado, subordinado al Comando Conjunto?',
+opts:['Fuerza de Tarea Conjunta (FTC)','Cuartel General funcional con EM tradicional','Componente de Fuerza Naval independiente','Comando Operacional Conjunto (COC)'],ans:3,
+fb:'El COMANDO OPERACIONAL CONJUNTO (COC) se activa para ejecutar operaciones con objetivos específicos de incidencia estratégica, por tiempo determinado, subordinado al Comando Conjunto.'},
+{t:'mc',q:'La Actitud Estratégica Defensiva, según Corbett (1911), correctamente concebida es:',
+opts:['Una postura completamente pasiva orientada al desgaste total del adversario','Una renuncia temporal al control del mar hasta recibir refuerzos estratégicos','Una acción activa y dinámica que altera la relación de potencialidad','Una actitud de alerta espera a que el enemigo se exponga a un contragolpe'],ans:3,
+fb:'Corbett (1911): "La defensiva no es una actitud pasiva, pues esta es la negación de la guerra; correctamente concebida es una ACTITUD DE ALERTA ESPERA a que el enemigo se exponga a un contragolpe."'},
+{t:'mc',q:'¿Cuál de las siguientes servidumbres es SIEMPRE de carácter negativo (prohibición)?',
+opts:['Servidumbre Política (puede ser positiva o negativa)','Servidumbre Jurídica (siempre negativa: prohibiciones de DIH)','Servidumbre Económica (casi siempre positiva)','Servidumbre Bélica (siempre positiva: contribución a otros CO)'],ans:1,
+fb:'Las Servidumbres JURÍDICAS son SIEMPRE de carácter NEGATIVO porque se traducen en PROHIBICIONES en cumplimiento a las normas del derecho internacional.'},
+{t:'mc',q:'Las Líneas de Comunicaciones Marítimas (LCM) tienen carácter:',
+opts:['Exclusivamente económico, protegiendo solo el comercio mercante','Neutral, ya que confluyen medios propios, enemigos y neutrales','Exclusivamente militar, orientadas solo al sostenimiento del esfuerzo bélico','Económico-militar: sustento económico del país, logística y proyección de fuerzas'],ans:3,
+fb:'Las LCM tienen carácter ECONÓMICO-MILITAR. Su control beneficia el sustento económico, la logística y la proyección de fuerzas para el esfuerzo de guerra.'},
+{t:'mc',q:'La "Fricción" en la guerra operacional se define como:',
+opts:['La diferencia cuantificable entre el potencial y la potencia de combate real','La discrepancia entre los planes militares y su ejecución por factores como enemigo, errores humanos y condiciones ambientales','La superioridad numérica del atacante sobre el defensor en el punto de esfuerzo principal','El tiempo perdido en la transición entre la planificación y la ejecución'],ans:1,
+fb:'La FRICCIÓN es la discrepancia entre los planes militares y su ejecución debida a factores como el ENEMIGO, ERRORES HUMANOS y CONDICIONES AMBIENTALES. Genera la "Niebla de la Guerra".'},
+{t:'mc',q:'La movilidad como factor de fuerza tangible es SIEMPRE:',
+opts:['Relativa: en comparación con la fuerza hostil, combinando velocidad, dirección, sorpresa y engaño','Sinónimo de velocidad: mayor velocidad equivale a mayor movilidad','Absoluta: determinada solo por las capacidades físicas de los medios propios','Independiente del factor espacio y de las líneas de comunicaciones'],ans:0,
+fb:'La movilidad es SIEMPRE RELATIVA, comparada con la fuerza hostil. Para constituir movilidad, la velocidad debe combinarse con: dirección de avance, velocidad relativa al enemigo, sorpresa, tiempo y engaño.'},
+{t:'mc',q:'Las formas de conducción operacional del Jefe del Comando Conjunto son:',
+opts:['Estratégica, operacional y táctica','Ofensiva, defensiva y de disuasión','Directa, indirecta y mixta','Centralizada, descentralizada y mixta'],ans:2,
+fb:'Las formas de conducción son: DIRECTA (CC.FF.AA. conduce directamente), INDIRECTA (a través de comandos subordinados) y MIXTA (combinación según la situación).'},
+{t:'mc',q:'La Actitud Estratégica OFENSIVA, según Solís (1985), se caracteriza por:',
+opts:['Delegar el control de las LCM a fuerzas de superficie menores','Buscar imponer la voluntad en el dominio marítimo mediante acciones que debiliten o destruyan al adversario','Esperar el accionar del adversario para rechazarlo y conservar la situación propia','Adoptar disposiciones para el desgaste gradual sin comprometer la FO propia'],ans:1,
+fb:'Solís (1985): la AE Ofensiva es la "actitud en la que un mando busca IMPONER SU VOLUNTAD en el dominio marítimo mediante acciones que debiliten o destruyan la capacidad del adversario."'},
+{t:'mc',q:'El objetivo de la Estrategia Naval según la doctrina es:',
+opts:['El control de las áreas marítimas de interés y la negación del control al enemigo de áreas importantes para sus operaciones','La destrucción de la FO adversaria para garantizar supremacía naval permanente','El establecimiento de posiciones estratégicas en todas las islas del área de influencia','La protección permanente de las LCM propias mediante escolta de convoyes'],ans:0,
+fb:'"El objetivo de la Estrategia Naval es el CONTROL DE LAS ÁREAS MARÍTIMAS DE INTERÉS y la NEGACIÓN DEL CONTROL AL ENEMIGO de aquellas áreas importantes para sus operaciones."'},
+{t:'mc',q:'Según Vego (1998), la Posición Estratégica se define como:',
+opts:['La zona de defensa asignada temporalmente a una Fuerza de Maniobra naval','El área de responsabilidad asignada al comandante naval para planear y conducir operaciones','El sistema de bases logísticas avanzadas para el sostenimiento de la FO','Un número indefinido de puntos geométricamente conectados que permiten proyectar el poder sobre LCM y costa adversaria'],ans:3,
+fb:'Vego (1998): la PE es "un número indefinido de puntos geométricamente conectados y estrechamente espaciados, que permiten a las fuerzas navales proyectar el poder sobre las LCM y sobre la costa adversaria."'},
+{t:'mc',q:'La relatividad del control del mar se describe como local, temporal, imperfecto e incompleto. ¿Cuál NO corresponde a esa relatividad?',
+opts:['Absoluto','Local','Temporal','Imperfecto'],ans:0,
+fb:'La relatividad se describe como LOCAL, TEMPORAL, IMPERFECTO e INCOMPLETO. "ABSOLUTO" es precisamente lo que NO puede ser — el dominio absoluto es la utopía que Castex refuta.'},
+{t:'mc',q:'El Área de Interés se diferencia del Área de Influencia en que:',
+opts:['El Área de Interés no puede ser descrita gráficamente; el de Influencia sí','El Área de Interés apoya el IVR y se extiende hasta objetivos de operaciones planeadas; el de Influencia indica donde el Cte. puede influir directamente','El Área de Interés está definida por el Comandante Superior; el de Influencia por el propio comandante','Ambas áreas funcionan como límites formales para la maniobra y el apoyo de fuegos'],ans:1,
+fb:'ÁREA DE INTERÉS: apoya el IVR, se extiende hasta objetivos de operaciones planeadas. ÁREA DE INFLUENCIA: donde el Comandante puede influir directamente con maniobra o fuegos bajo su control.'},
+{t:'mc',q:'La FTC se diferencia del COC principalmente en que:',
+opts:['La FTC es permanente; el COC es de carácter temporal','El COC puede establecerse en área geográfica o funcional; la FTC siempre es geográfica','La FTC no requiere control logístico centralizado y cumple objetivos específicos y limitados; el COC opera con incidencia estratégica','La FTC tiene objetivos de incidencia estratégica; el COC objetivos limitados'],ans:2,
+fb:'FTC: objetivos ESPECÍFICOS Y LIMITADOS, NO requiere logística centralizada. COC: objetivos de INCIDENCIA ESTRATÉGICA, por tiempo determinado, subordinado al Comando Conjunto.'},
+{t:'mc',q:'¿Cuál factor operacional "juega un papel crucial en la planificación, ejecución y sostenibilidad de las operaciones militares"?',
+opts:['El factor espacio, por determinar las posiciones estratégicas del teatro','El factor tiempo, por su naturaleza dinámica e irrecuperable','El equilibrio simultáneo de espacio, tiempo y fuerza sin jerarquía entre ellos','El factor fuerza, por ser el único que puede reconstituirse tras una derrota'],ans:1,
+fb:'El TIEMPO desempeña un papel crucial en la planificación, ejecución y sostenibilidad. Su naturaleza dinámica e irrecuperable lo convierte en el factor más crítico.'},
+{t:'mc',q:'En el aspecto DEFENSIVO de la Posición Estratégica, su función principal es:',
+opts:['Concentrar la FO para un ataque decisivo que destruya la flota adversaria en su fondeadero','Amparar el sistema general de LCM de interés, interponiéndose entre la FO enemiga y el tráfico marítimo propio','Servir como base de avanzada para el ataque a las LCM enemigas','Proporcionar capacidad logística avanzada para sostener operaciones de la FO'],ans:1,
+fb:'Aspecto DEFENSIVO de la PE: "ampara el sistema general de LCM de interés, se interpone entre la FO enemiga y el tráfico marítimo propio a proteger."'},
+{t:'mc',q:'El Principio de Planeamiento Conjunto "Riesgo Informado" implica que:',
+opts:['Solo se planifican operaciones cuando el riesgo calculado es menor al 20%','El comandante asume todos los riesgos sin comunicarlos al nivel político','Los planificadores evalúan y articulan riesgos; riesgo y recursos tienen una relación inversa; constricciones y restricciones deben identificarse','Los riesgos deben eliminarse antes de iniciar la planificación de operaciones conjuntas'],ans:2,
+fb:'Riesgo Informado: los planificadores EVALÚAN Y ARTICULAN riesgos, identifican mitigación potencial. Riesgo y recursos tienen relación INVERSA. Se identifican constricciones, restricciones y asunciones.'},
+{t:'mc',q:'¿Cuál es el elemento de la PPOC que describe cómo el comandante integra, sincroniza y establece fases para las acciones de los OO.OO.?',
+opts:['Requerimientos Críticos de Información del Comandante — RICC','Enunciado de la misión (quién, qué, cuándo, dónde, para qué)','Concepto de la Operación — CONOPS','Intención del Comandante (visión de lo que la fuerza debe hacer)'],ans:2,
+fb:'El CONOPS (Concepto de la Operación) describe cómo el CE/O intenta integrar, sincronizar y establecer fases para asignar las acciones de los OO.OO. y unidades de apoyo para cumplir la misión.'},
+{t:'mc',q:'La Fuerza Conjunta busca integrar las fortalezas de cada componente porque:',
+opts:['La integración reduce costos operacionales al centralizar el mando táctico','El éxito depende de que cada fuerza opere más exitosamente con las demás que de manera independiente','Cada fuerza opera independientemente para maximizar su potencial institucional','La conjuntez elimina la necesidad de mantener especialización en cada componente'],ans:1,
+fb:'El éxito de la CONJUNTEZ dependerá de que cada componente sea experto en su campo, para que cada fuerza opere MÁS EXITOSAMENTE CON LAS DEMÁS que de manera independiente.'},
+{t:'mc',q:'Según la doctrina, los elementos que deben asignarse a un Comandante al conformar una Fuerza de Maniobra son:',
+opts:['Mando, misión, medios y jurisdicción','Misión, medios, tiempo y doctrina aplicable','Inteligencia, fuegos, maniobra y sostenimiento','Fuerza, espacio, tiempo y autorización política'],ans:0,
+fb:'Al conformar una Fuerza de Maniobra, al Comandante se le deben asignar: MANDO, MISIÓN, MEDIOS y JURISDICCIÓN, además de AO claramente definida y relaciones de mando claras.'},
+{t:'mc',q:'El tamaño del Área de Operaciones (AO) y los tipos de fuerzas empleados dependen de:',
+opts:['La extensión geográfica del Teatro de Guerra en el que se enmarca la AO','El nivel de autoridad del comandante que establece la fuerza de maniobra','El alcance y naturaleza de la misión, y la duración proyectada de las operaciones','La cantidad total de fuerzas disponibles en el Teatro de Operaciones'],ans:2,
+fb:'El tamaño del AO depende del ALCANCE Y NATURALEZA DE LA MISIÓN y la DURACIÓN PROYECTADA de las operaciones. Las AO combinan dominios terrestres, marítimos y aéreos.'},
+{t:'mc',q:'¿Cuál de los siguientes NO pertenece al Cuartel General funcional de una FTC?',
+opts:['Unidades de combate en condición de alerta bajo OPCON directo del CG','Personal (C-1) e Inteligencia (C-2)','Operaciones (C-3) y Logística (C-4)','Comunicaciones (C-5) y Operaciones de Información (C-6)'],ans:0,
+fb:'El CG de la FTC incluye: C-1, C-2, C-3, C-4, C-5, C-6 y Guerra Electrónica. Las UNIDADES DE COMBATE son componentes operativos asignados, no parte del CG funcional.'},
+{t:'mc',q:'El "Control en Disputa" implica la necesidad de establecer control funcional para:',
+opts:['Impedir que el enemigo opere en cualquier condición dentro del AOR','Dominar permanentemente toda el área marítima asignada al teatro','Garantizar la libertad completa para la FO propia sin riesgo de interferencia','Ejecutar operaciones específicas en sectores limitados durante tiempo limitado'],ans:3,
+fb:'El Control en Disputa implica establecer control funcional en SECTORES LIMITADOS durante TIEMPO LIMITADO para ejecutar operaciones específicas.'},
+{t:'mc',q:'La Estrategia Marítima se diferencia de la Estrategia Naval en que:',
+opts:['La Estrategia Naval abarca el ámbito nacional; la Marítima solo el de alianzas','La Estrategia Marítima solo aplica en tiempo de guerra; la Naval también en tiempo de paz','Ambas son sinónimas y se usan indistintamente en la doctrina vigente','La Estrategia Marítima emplea todos los medios del Poder Marítimo para objetivos de desarrollo o defensa; la Naval emplea las Fuerzas Navales como componente'],ans:3,
+fb:'ESTRATEGIA MARÍTIMA: emplea TODOS LOS MEDIOS DEL PODER MARÍTIMO. ESTRATEGIA NAVAL: emplea las FUERZAS NAVALES como componente de la Estrategia Marítima.'},
+{t:'mc',q:'El balance Espacio-Tiempo-Fuerza tiene como factor transversal:',
+opts:['Fuegos conjuntos y apoyo de combate','Información','Doctrina y entrenamiento conjunto','Logística y sostenimiento operacional'],ans:1,
+fb:'El balance ESPACIO-TIEMPO-FUERZA tiene como factor transversal la INFORMACIÓN. La libertad de acción se consigue equilibrando los tres factores; cuanto más alto el nivel de la guerra, mayores las exigencias de ese equilibrio.'},
+/* VERDADERO / FALSO — 20 preguntas */
+{t:'tf',q:'La Fuerza Organizada (FO) solo puede obtener el control del mar mediante la destrucción física total de la flota adversaria; la neutralización no es válida como método.',ans:false,fb:'FALSO. La FO incluye operaciones de NEUTRALIZACIÓN sin destrucción física (ej: el bloqueo de la Gran Flota Inglesa 1914-1918; el hundimiento del Belgrano hizo replegar toda la flota argentina).'},
+{t:'tf',q:'Las LCM tienen carácter exclusivamente económico ya que solo protegen el flujo del comercio mercante nacional.',ans:false,fb:'FALSO. Las LCM tienen carácter ECONÓMICO-MILITAR. Su control beneficia tanto el sustento económico como la logística y proyección de fuerzas. Las operaciones de protección de convoyes y transporte expedicionario son esencialmente militares.'},
+{t:'tf',q:'El Área de Influencia de una Fuerza Conjunta funciona como límite formal para las operaciones y como medida de control para la maniobra y el apoyo de fuegos.',ans:false,fb:'FALSO. El gráfico del Área de Influencia NO representa un límite para las operaciones NI una medida de control para la maniobra o el apoyo de fuegos. Solo describe el alcance de influencia directa del Comandante.'},
+{t:'tf',q:'Una Fuerza de Tarea Conjunta (FTC) requiere siempre un control logístico centralizado como condición para su establecimiento.',ans:false,fb:'FALSO. La FTC se establece precisamente cuando NO se requiere un control logístico centralizado. Esta es una de sus características definitorias que la diferencia del COC.'},
+{t:'tf',q:'La movilidad y la velocidad son conceptos equivalentes: una fuerza que se desplaza a mayor velocidad posee siempre mayor movilidad operacional.',ans:false,fb:'FALSO. La velocidad es solo UN ELEMENTO de la movilidad. Para constituir movilidad debe combinarse con: dirección de avance, velocidad relativa al enemigo, sorpresa, tiempo y engaño.'},
+{t:'tf',q:'El éxito de la conjuntez depende de que cada componente de las FF.AA. opere más exitosamente con las demás fuerzas que de manera independiente.',ans:true,fb:'VERDADERO. Este es el fundamento de la conjuntez: la interdependencia incrementa la efectividad conjunta más allá de lo que cada fuerza puede lograr operando de manera independiente.'},
+{t:'tf',q:'El Área de Interés es la que apoya el esfuerzo de la IVR para monitorear actividades fuera del AO que puedan afectar las operaciones presentes o futuras.',ans:true,fb:'VERDADERO. El Área de INTERÉS (no la de Influencia) apoya el IVR. Se extiende hasta los objetivos de operaciones planeadas e incluye áreas que puedan amenazar el cumplimiento de la misión.'},
+{t:'tf',q:'A nivel estratégico, el factor de fuerza aumenta la incertidumbre (niebla de la guerra), afectando la eficacia de las fuerzas y la disposición de los comandantes para asumir riesgos.',ans:true,fb:'VERDADERO. A nivel estratégico las incertidumbres aumentan: la niebla de guerra afecta la eficacia y la disposición para asumir riesgos, a diferencia del nivel táctico donde las consecuencias son menos graves.'},
+{t:'tf',q:'Las FOEs son más efectivas cuando se emplean de manera completamente independiente, sin integración al plan de maniobra general.',ans:false,fb:'FALSO. Las FOEs son "más efectivas cuando están COMPLETAMENTE INTEGRADAS dentro del plan de maniobra general", aunque también pueden emplearse independientemente en apoyo de fuerzas convencionales.'},
+{t:'tf',q:'El Concepto Estratégico Militar (CEM) establece entre sus elementos el Estado Final Deseado, la misión, los OEM, el marco legal y los requerimientos logísticos.',ans:true,fb:'VERDADERO. El CEM detalla para el nivel operacional: EFD, misión, OEM, política de comunicación estratégica, capacidades a emplear, estructura de mando, marco temporal, marco legal y requerimientos logísticos.'},
+{t:'tf',q:'La "Constricción" es un requisito que PROHÍBE una acción ("no se puede hacer"), mientras que la "Restricción" OBLIGA a ejecutarla ("debe hacer").',ans:false,fb:'FALSO. Es al revés: CONSTRICCIÓN = "DEBE HACER" (Eisenhower debía entrar al continente europeo). RESTRICCIÓN = "NO SE PUEDE HACER" (MacArthur no podía atacar al norte del río Yalu).'},
+{t:'tf',q:'El Almirante Eccles (1972) identificó el "control absoluto" como el grado en que el enemigo no puede operar en lo absoluto y existe libertad completa de acción propia.',ans:true,fb:'VERDADERO. El Control Absoluto (Dominio del Mar) es el grado más alto de Eccles: libertad completa para operar sin interrupción. El enemigo no puede operar en lo absoluto.'},
+{t:'tf',q:'El teatro de operaciones puede subdividirse en TO (TOT, TOM, TOA), Zonas de Defensa (ZD) y Zonas de Operaciones (ZO).',ans:true,fb:'VERDADERO. La subdivisión del TG incluye: Teatros de Operaciones (TO) combinados en TOT, TOM y TOA; Zonas de Defensa (ZD) y Zonas de Operaciones (ZO).'},
+{t:'tf',q:'La Estrategia Marítima emplea solo las Fuerzas Navales para obtener objetivos de desarrollo o defensa de la nación.',ans:false,fb:'FALSO. La Estrategia Marítima emplea TODOS LOS MEDIOS DEL PODER MARÍTIMO de una nación. La Estrategia NAVAL es la que emplea específicamente las Fuerzas Navales, como componente de la Estrategia Marítima.'},
+{t:'tf',q:'La libertad de acción permite a los comandantes actuar para lograr la iniciativa, el control operacional y mantener el tempo operacional, actuando más rápido que el oponente.',ans:true,fb:'VERDADERO. La libertad de acción permite lograr la iniciativa, el control operacional y mantener el TEMPO OPERACIONAL. Se mantiene sincronizando el plan de sostenimiento con el de operaciones.'},
+{t:'tf',q:'Las servidumbres Bélicas son siempre de carácter negativo ya que obligan a la Fuerza Naval a realizar operaciones ajenas a la estrategia naval pura.',ans:false,fb:'FALSO. Las Servidumbres BÉLICAS son casi siempre de carácter POSITIVO (obligan a ejecutar acciones en apoyo de otros CO: transporte, apoyo al litoral). Las JURÍDICAS son siempre NEGATIVAS (prohibitivas).'},
+{t:'tf',q:'El ciberespacio, al no tener límites geográficos ni presencia física, carece de limitaciones físicas y legales en su uso como dominio de operaciones.',ans:false,fb:'FALSO. Aunque el ciberespacio no tiene límites geográficos obvios, SÍ existen limitaciones físicas y legales en su uso: contraseñas, consecuencias legales, y los elementos físicos que lo sustentan.'},
+{t:'tf',q:'La Niebla de la Guerra puede ser completamente eliminada mediante el empleo de tecnologías modernas de C4ISR y sistemas de inteligencia avanzados.',ans:false,fb:'FALSO. Las tecnologías modernas pueden MITIGAR, pero NO ELIMINAR la niebla de guerra. La fricción siempre existirá por factores inherentes a la guerra.'},
+{t:'tf',q:'El hundimiento del crucero General Belgrano causó que toda la flota argentina se replegara a sus puertos base, sin necesidad de destruirla completamente.',ans:true,fb:'VERDADERO. Ejemplo clásico de NEUTRALIZACIÓN de la FO: el hundimiento de un solo buque causó que toda la flota argentina se retirara, demostrando que la neutralización es un método válido para obtener control del mar.'},
+{t:'tf',q:'El tamaño del AO y los tipos de fuerzas empleados dependen exclusivamente de la cantidad total de medios disponibles en el Teatro de Operaciones.',ans:false,fb:'FALSO. El tamaño del AO depende del ALCANCE Y NATURALEZA DE LA MISIÓN y la DURACIÓN PROYECTADA de las operaciones, no solo de la cantidad de medios disponibles.'},
+/* COMPLETAR — 13 preguntas */
+{t:'fill',q:'Los tres objetivos NATURALES de la Estrategia Naval son: ___, ___ y LCM. Las ___ son objetivos impuestos externamente.',blanks:['Fuerza Organizada','Posición Estratégica','Servidumbres'],fb:'FO + PE + LCM = objetivos NATURALES. Las SERVIDUMBRES son objetivos IMPUESTOS. Quien concibe la Estrategia Naval está obligado a conjugar los tres naturales para alcanzar el control del mar.'},
+{t:'fill',q:'Las tres características del control del mar son: ___ (ambos contendores pueden usarlo), ___ (se divide entre los rivales) y ___ (local, temporal, imperfecto e incompleto).',blanks:['Dual','Divisible','Relativo'],fb:'DUAL: ambos contendores aprovechan el mar proporcionalmente. DIVISIBLE: se divide según el grado de control. RELATIVO: local, temporal, imperfecto e incompleto.'},
+{t:'fill',q:'La Actitud Estratégica Defensiva se caracteriza por dos elementos inseparables: la ___ y la ___.',blanks:['espera','reacción'],fb:'La AE DEFENSIVA tiene dos elementos inseparables: la ESPERA del accionar del adversario y la REACCIÓN para rechazarlo y conservar la situación. Correctamente concebida, es actitud de alerta espera (Corbett).'},
+{t:'fill',q:'La "Fricción" genera la "___ de la ___", que es la ambigüedad en la toma de decisiones debida a información imperfecta o desconocida.',blanks:['Niebla','Guerra'],fb:'La FRICCIÓN (discrepancia entre planes y ejecución) genera la NIEBLA DE LA GUERRA (ambigüedad decisional por información imperfecta o desconocida). La tecnología puede mitigarla pero no eliminarla.'},
+{t:'fill',q:'El Teatro de Guerra es establecido por el ___, el Ministro de Defensa o un JCC/CO, cuando existe una ___ formal de guerra.',blanks:['Presidente','declaración'],fb:'Las autoridades que establecen el TG son el PRESIDENTE (a pedido del JCC/CO a través del MDN), el Ministro de Defensa o un JCC/CO. Se establece ante una DECLARACIÓN FORMAL DE GUERRA.'},
+{t:'fill',q:'En el planeamiento conjunto, una ___ obliga al comandante a ejecutar una acción ("debe hacer"), mientras que una ___ le prohíbe ejecutarla ("no se puede hacer").',blanks:['constricción','restricción'],fb:'CONSTRICCIÓN = "debe hacer" (Eisenhower debía entrar al continente europeo). RESTRICCIÓN = "no se puede hacer" (MacArthur no podía atacar al norte del río Yalu). Ambas restringen la libertad de acción.'},
+{t:'fill',q:'La FTC puede establecerse en un área ___ o con bases ___ para alcanzar objetivos operacionales limitados.',blanks:['geográfica','funcionales'],fb:'La FTC puede establecerse en un ÁREA GEOGRÁFICA (amenaza que cruza varias AOR) o con BASES FUNCIONALES (organización orientada por función más que por territorio).'},
+{t:'fill',q:'Al conformar una Fuerza de Maniobra, los cuatro elementos que deben asignarse al Comandante son: ___, ___, ___ y jurisdicción.',blanks:['Mando','Misión','Medios'],fb:'Los cuatro elementos son: MANDO, MISIÓN, MEDIOS y JURISDICCIÓN. Adicionalmente se asignan AO claramente definida y relaciones de mando claras.'},
+{t:'fill',q:'El factor ___ es el más crítico en la guerra porque, a diferencia del ___ que puede recuperarse y las ___ que pueden reconstituirse, una vez perdido no puede recuperarse.',blanks:['tiempo','espacio','fuerzas'],fb:'TIEMPO = irrecuperable. ESPACIO = puede recuperarse mediante la maniobra. FUERZAS = pueden regenerarse o reconstituirse. Esta jerarquía determina la prioridad crítica del tiempo en la guerra operacional.'},
+{t:'fill',q:'El balance Espacio-Tiempo-Fuerza tiene como factor ___ la información, y cuanto más alto sea el nivel de la ___, mayores serán las exigencias de ese equilibrio.',blanks:['transversal','guerra'],fb:'La INFORMACIÓN es el factor TRANSVERSAL del balance ETF. La libertad de acción se consigue equilibrando los tres factores. Cuanto más alto el nivel de la GUERRA, más crítico es el equilibrio.'},
+{t:'fill',q:'Las LCM tienen carácter ___-___: su control genera situación favorable para el sustento ___ del país, la logística y la proyección de fuerzas.',blanks:['económico','militar','económico'],fb:'Las LCM tienen carácter ECONÓMICO-MILITAR. Su control beneficia el sustento ECONÓMICO del país, la logística y la proyección de fuerzas. Su pérdida afecta negativamente esos mismos aspectos en el enemigo.'},
+{t:'fill',q:'Los requisitos de la PE son de naturaleza ___ (localización), ___ (capacidad de autodefensa) y ___ (capacidad de apoyo). El requisito ___ es el básico.',blanks:['estratégica','táctica','logística','estratégico'],fb:'ESTRATÉGICO/LOCALIZACIÓN = requisito básico que da valor real a la PE. TÁCTICO/AUTODEFENSA y LOGÍSTICO/APOYO = complementarios. La localización en relación con los objetivos estratégicos es lo determinante.'},
+{t:'fill',q:'El enunciado de la misión en la PPOC debe responder a: ___, qué, cuándo, dónde y para ___; rara vez especifica el ___.',blanks:['quién','qué','cómo'],fb:'El enunciado de misión contiene: QUIÉN, QUÉ, CUÁNDO, DÓNDE y PARA QUÉ. Rara vez especifica el CÓMO, que queda a criterio del comandante subordinado.'},
+];
+
+let score=0,wrong=0,answered=0,mcC=0,tfC=0,fiC=0;
+let mcT=0,tfT=0,fiT=0;
+const state={};
+Qs.forEach(q=>{if(q.t==='mc')mcT++;else if(q.t==='tf')tfT++;else fiT++;});
+
+function render(){
+  const c=document.getElementById('questions');c.innerHTML='';
+  Qs.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qcard';d.id='q'+i;
+    const tl=q.t==='mc'?'OPCIÓN MÚLTIPLE':q.t==='tf'?'VERDADERO / FALSO':'COMPLETAR';
+    const tc=q.t==='mc'?'tmc':q.t==='tf'?'ttf':'tfi';
+    d.innerHTML=`<div class="qtop"><span class="qnum">${String(i+1).padStart(2,'0')}</span><span class="${tc}">${tl}</span><span class="qtext">${q.q}</span></div>`;
+    if(q.t==='mc'){
+      const od=document.createElement('div');od.className='opts';
+      q.opts.forEach((o,j)=>{
+        const b=document.createElement('div');b.className='opt';
+        b.innerHTML=`<span class="ol">${String.fromCharCode(65+j)}</span><span>${o}</span>`;
+        b.onclick=()=>selMC(i,j);od.appendChild(b);
+      });d.appendChild(od);
+    }else if(q.t==='tf'){
+      const td=document.createElement('div');td.className='tfopts';
+      ['VERDADERO','FALSO'].forEach((lbl,j)=>{
+        const b=document.createElement('div');b.className='tfb';b.textContent=lbl;
+        b.onclick=()=>selTF(i,j===0);td.appendChild(b);
+      });d.appendChild(td);
+    }else{
+      const fw=document.createElement('div');fw.className='fw';
+      const parts=q.q.split('___');
+      parts.forEach((part,j)=>{
+        if(part){const sp=document.createElement('span');sp.textContent=part;fw.appendChild(sp);}
+        if(j<parts.length-1){
+          const inp=document.createElement('input');inp.type='text';inp.className='blk';
+          inp.dataset.qi=i;inp.dataset.bi=j;inp.placeholder='__________';fw.appendChild(inp);
+        }
+      });
+      d.appendChild(fw);
+      const cb=document.createElement('button');cb.className='ckb';cb.textContent='Verificar respuesta';
+      cb.onclick=()=>chkFill(i);d.appendChild(cb);
+    }
+    const fb=document.createElement('div');fb.className='fb';fb.id='fb'+i;d.appendChild(fb);
+    c.appendChild(d);
+  });
+}
+
+function selMC(qi,oi){
+  if(state[qi]!==undefined)return;state[qi]=oi;
+  const card=document.getElementById('q'+qi);const opts=card.querySelectorAll('.opt');
+  opts.forEach(o=>o.classList.add('dis'));const correct=Qs[qi].ans;
+  if(oi===correct){opts[oi].classList.add('cor');}else{opts[oi].classList.add('wrg');opts[correct].classList.add('rev');}
+  markResult(qi,oi===correct,'mc');
+}
+function selTF(qi,val){
+  if(state[qi]!==undefined)return;state[qi]=val;
+  const card=document.getElementById('q'+qi);const btns=card.querySelectorAll('.tfb');
+  btns.forEach(b=>b.classList.add('dis'));
+  const correct=Qs[qi].ans;
+  const isCorrect=(val===correct);
+  const clickedIdx=val?0:1;
+  const correctIdx=correct?0:1;
+  if(isCorrect){
+    btns[clickedIdx].classList.add('cor');
+  } else {
+    btns[clickedIdx].classList.add('wrg');
+    btns[correctIdx].classList.add('rev');
+  }
+  markResult(qi,isCorrect,'tf');
+}
+function chkFill(qi){
+  if(state[qi]!==undefined)return;
+  const card=document.getElementById('q'+qi);const inputs=card.querySelectorAll('.blk');
+  const expected=Qs[qi].blanks;let allOk=true;
+  inputs.forEach((inp,j)=>{
+    inp.disabled=true;
+    const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const uv=norm(inp.value),ev=norm(expected[j]);
+    const ok=uv===ev||uv.replace(/\s+/g,'')===ev.replace(/\s+/g,'')||(ev.includes(uv)&&uv.length>3);
+    inp.classList.add(ok?'cok':'cnk');if(!ok)allOk=false;
+  });
+  card.querySelector('.ckb').disabled=true;state[qi]=allOk;
+  markResult(qi,allOk,'fi');
+}
+function markResult(qi,ok,type){
+  answered++;
+  if(ok){score++;if(type==='mc')mcC++;else if(type==='tf')tfC++;else fiC++;}else{wrong++;}
+  const card=document.getElementById('q'+qi);card.classList.add(ok?'ok':'no');
+  const fb=document.getElementById('fb'+qi);
+  fb.className='fb sh '+(ok?'fok':'fnk');
+  fb.innerHTML=(ok?'<strong>Correcto.</strong> ':'<strong>Incorrecto.</strong> ')+Qs[qi].fb;
+  updateScore();if(answered===Qs.length)setTimeout(showFinal,700);
+}
+function updateScore(){
+  document.getElementById('sc-c').textContent=score;
+  document.getElementById('sc-w').textContent=wrong;
+  document.getElementById('sc-p').textContent=(answered>0?Math.round(score/answered*100):0)+'%';
+  document.getElementById('sc-r').textContent=Qs.length-answered;
+  document.getElementById('pi').style.width=Math.round(answered/Qs.length*100)+'%';
+  document.getElementById('pl').textContent=answered+' / '+Qs.length+' completadas';
+}
+function showFinal(){
+  const pct=Math.round(score/Qs.length*100);
+  const fin=document.getElementById('final');fin.style.display='block';
+  const fg=document.getElementById('fg');fg.textContent=pct+'%';
+  fg.style.color=pct>=80?'#7ade9a':pct>=60?'#f0d080':'#f08080';
+  document.getElementById('fmc').textContent=mcC+'/'+mcT;
+  document.getElementById('ftf').textContent=tfC+'/'+tfT;
+  document.getElementById('ffi').textContent=fiC+'/'+fiT;
+  const msgs=['Desempeño insuficiente — revisar material de referencia','Aprobado con observaciones — reforzar factores operacionales y estrategia naval','Buen desempeño — consolidar conceptos de conjuntez y planeamiento conjunto','Excelente — dominio sólido del Plan de Clase No. 2'];
+  document.getElementById('fmsg').textContent=score+' correctas de '+Qs.length+' — '+msgs[pct<60?0:pct<75?1:pct<90?2:3];
+  fin.scrollIntoView({behavior:'smooth'});
+}
+function restart(){
+  Object.keys(state).forEach(k=>delete state[k]);
+  score=0;wrong=0;answered=0;mcC=0;tfC=0;fiC=0;
+  updateScore();document.getElementById('final').style.display='none';
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
